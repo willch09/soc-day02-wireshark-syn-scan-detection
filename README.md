@@ -38,12 +38,8 @@ probes.
 
 ## Key Findings
 
-### Finding 1 — SYN Flood Pattern Visible
-One source IP (192.168.64.2) sent SYN packets to hundreds of 
-different destination ports on 45.33.32.156 in rapid succession. 
-Every packet was 58 bytes — tiny, no data payload, just the SYN 
-flag. This volume and timing pattern is the signature of automated 
-port scanning, not normal user traffic.
+### Finding 1 — SYN Scan Pattern Visible
+One source IP (192.168.64.2) sent SYN packets to hundreds of different destination ports on 45.33.32.156, often less than a millisecond apart. Every probe used the same source port, was 58 bytes, and carried no data. One source probing many ports this fast with no completed handshakes is the signature of automated port scanning (discovery), not a SYN flood (denial of service).
 
 ### Finding 2 — Half-Open Scan Behavior Confirmed
 When port 22 responded with a SYN-ACK (confirming it was open), 
